@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faded Ink</title>
+  <style type="text/css">
+    body {
+      height: 100vh;
+      width: 100vw;
+      margin: 0px;
+      background-color: black;
+    }
+
+    ::selection {
+      color: #fb4d3d;
+      background-color: #72ddf7;
+    }
+
+    .rubik-font {
+      font-family: "Rubik", sans-serif;
+    }
+
+    @font-face{
+      font-family: York Game;
+      src: url("YorkGame-Regular.otf");
+    }
+
+    /* NavBar */
+
+    a{
+      text-decoration: none;
+      color: white;
+    }
+
+    .fancy > .letter {
+        display: inline-block;
+        margin: 0;
+        transition: transform 0.8s ease;
+    }
+
+    svg {
+      position: absolute;
+      left: 50px;
+      top: 50px;
+      width: 5%;
+      transition: transform 0.2s ease; 
+      cursor: pointer; 
+      z-index: 3;
+    }
+
+    .overlay {
+          height: 100%;
+          width: 0;
+          position: fixed;
+          z-index: 4;
+          top: 0;
+          left: 0;
+          background-color: rgba(0,0,0);
+          overflow-x: hidden;
+          transition: 0.5s;
+          font-family: 'Lato', sans-serif;
+          opacity: 0.8;
+      }
+
+      .overlay-content {
+          position: relative;
+          top: 15%;
+          width: 100%;
+          text-align: center;
+          margin-top: 30px;
+          font-family: 'Lato';
+      }
+
+      .overlay a {
+          padding: 18px;
+          text-decoration: none;
+          font-size: 64px;
+          color: whitesmoke;
+          display: block;
+          transition: 0.3s;
+          font-family: 'Lato', sans-serif;
+      }
+
+      .overlay a:hover, .overlay a:focus {
+          color: #FC6736;
+      }
+
+      .overlay .closebtn {
+          position: absolute;
+          top: 20px;
+          right: 45px;
+          font-size: 60px;
+      }
+
+      @media screen and (max-height: 450px) {
+          .overlay a {font-size: 20px}
+          .overlay .closebtn {
+          font-size: 40px;
+          top: 15px;
+          right: 35px;
+          }
+      }
+
+    .openbtn {
+        font-size: 20px;
+        cursor: pointer;
+        background-color: black;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        height: 50px;
+        width: 100px;
+        position: fixed; 
+        top: 20px; 
+        left: 20px;
+        z-index: 999; 
+    }
+
+    .openbtn:hover {
+        background-color: #444;
+    }
+
+    .closebtn{
+      position: absolute;
+      top: 100px;
+      left: 60px;
+      height: 100px;
+      width: 100px;
+      padding: 20px;
+    }
+
+    /* Main  */
+    main {
+      background-position: center 0%;
+      background-size: cover;
+      background-color: black;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      z-index: 1;
+      transition: transform 500ms cubic-bezier(.13,.53,.38,.97);
+    }
+
+    .section-tab{
+      position: absolute;
+      height: 40px;
+      width: 100vw;
+      top: 20px;
+    }
+
+    .home{
+      position: absolute;
+      height: 40px;
+      width: 100vw;
+      top: 20px;
+    }
+
+    /* Nav bar  */
+
+    .mode{
+      position: absolute;
+      height: 40px;
+      width: 100px;
+      padding: 5px;
+      border: none;
+      border-radius: 100px;
+      background-color: grey;
+      top: 0;
+      left: 90%;
+      align-content: center;
+      font-family: sans-serif;
+    }
+
+    .content{
+      position: relative;
+      height: 80%;
+      width: 90%;
+      margin: 5%;
+      top: 10%;
+      overflow: auto;
+    }
+
+    .mh1{
+      font-family: monospace;
+      text-decoration: underline;
+      text-underline-offset: 1.2rem;
+      font-size: 60px;
+      color: #FC6736;
+    }
+
+    .mp{
+      color: #FC6736;
+      font-family: monospace;
+      font-size: 24px;
+      text-indent: 15%;
+    }
+
+    body[data-nav="true"] > main {
+      transform: translateY(-50vh);
+    }
+
+    nav {
+      height: 50vh;
+      width: 100%;
+      position: absolute;
+      left: 0px;
+      bottom: 0px;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #4D82C6;
+    }
+
+    #nav-links {  
+      display: flex;
+      gap: clamp(1rem, 2vw, 2rem);
+      margin-top: clamp(2rem, 2vw, 3rem);
+      padding: 0rem clamp(1rem, 2vw, 2rem);
+      transform: translateY(70%) scale(0.9);
+      transition: transform 500ms cubic-bezier(.13,.53,.38,.97); 
+    }
+
+    body[data-nav="true"] > nav > #nav-links {
+      transform: translateY(0%) scale(1);
+    }
+
+    #nav-links > .nav-link {
+      text-decoration: none;
+    }
+
+    #nav-links > .nav-link > .nav-link-label {
+      color: white;
+      font-size: 1.25rem;
+      margin: 0rem;
+      text-transform: uppercase;
+    }
+
+    #nav-links > .nav-link > .nav-link-image {
+      width: max(20vw, 400px);
+      aspect-ratio: 1.8 / 1;
+      border-radius: 0.5rem;
+      margin-top: 0.75rem;
+      object-fit: cover;
+    }
+
+    #nav-toggle {
+      height: 5rem;
+      width: 5rem;
+      position: fixed;
+      z-index: 3;
+      left: 50%;
+      bottom: 3rem;
+      transform: translateX(-50%);
+      background-color: #FC6736;
+      border: none;
+      border-radius: 5rem;
+      outline: none;
+      box-shadow: 0rem 0rem 4rem rgba(0 0 0 / 35%);
+      cursor: pointer;
+      transition: transform, background-color;
+      transition-timing-function: ease;
+      transition-duration: 400ms;
+    }
+
+    #nav-toggle:hover {
+      transform: translateX(-50%) scale(1.04);
+    }
+
+    #nav-toggle:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    body[data-nav="true"] > #nav-toggle {
+        background-color: #FFB0B0;
+    }
+
+    body:not([data-nav="true"]) > #nav-toggle:hover > .open {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    #nav-toggle > i {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      color: rgb(246, 231, 224);
+      font-size: 1.75rem;
+      opacity: 0;
+      transition: transform, opacity;
+      transition-timing-function: ease;
+      transition-duration: 400ms;
+    }
+
+    body[data-nav="true"] > #nav-toggle > .close {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .image-container {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    
+    .image-container .box {
+        display: inline-block;
+        margin-right: 10px; 
+    }
+
+  </style>
+</head>
+<body>
+
+    <div id="myNav" class="overlay">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <div class="overlay-content">
+            <a href="home_page.html"> Home Page </a>
+            <a href="scrollbutton.html"> My Projects </a>
+            <a href="about.html"> About Me </a>
+            <a href="contact_page.html"> Contact </a>
+        </div>
+    </div>
+
+    <svg id="hamburger" class="Header__toggle-svg" viewbox="0 0 60 40" onclick="openNav()">
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" z-index=1>
+            <path id="top-line" d="M10,10 L50,10 Z"></path>
+            <path id="middle-line" d="M10,20 L50,20 Z"></path>
+            <path id="bottom-line" d="M10,30 L50,30 Z"></path>
+        </g>
+    </svg>
+
+  <main>
+    <iframe 
+        src="https://poets-know-eqz.craft.me/uDCdYknXEAEbUg" 
+        style="width:100%; height:100%; border:1px solid #ccc; border-radius:8px;"
+        title="Craft Document Embed">
+      </iframe>
+    <div class="content">
+    </div>
+  </main>
+
+  <nav>
+    <div class="image-container" id="nav-links">
+  
+      <a class="nav-link box" href="Pages-unturned.html">
+        <h2 class="nav-link-label rubik-font"> pages unturned </h2>
+        <img class="nav-link-image" src="pages_unturned_thumbnail.png" />
+        </a>
+  
+      <a class="nav-link box" href="Words_never_said.html">
+        <h2 class="nav-link-label rubik-font"> words never said </h2>
+        <img class="nav-link-image" src="words_never_said_thumbnail.png" />
+        </a>
+  
+      <a class="nav-link box" href="Faded_ink.html">
+        <h2 class="nav-link-label rubik-font"> faded ink </h2>
+        <img class="nav-link-image" src="faded_ink_thumbnail.png" />
+      </a>
+  
+      <a class="nav-link box" href="Torn_goodbyes.html">
+        <h2 class="nav-link-label rubik-font"> torn goodbyes </h2>0by1w
+        <img class="nav-link-image" src="torn_goodbye_thumbnail.png" />
+      </a>
+  
+      <a class="nav-link box" href="In_fire_the_sword_is_forged.html">
+        <h2 class="nav-link-label rubik-font"> in fire the sword is forged </h2>
+        <img class="nav-link-image" src="in_fire_the sword_is_forged_thumbnail.png" />
+      </a>
+  
+      <a class="nav-link box" href="The_cobwebbed_doors.html">
+        <h2 class="nav-link-label rubik-font"> the cobbled door </h2>
+        <img class="nav-link-image" src="the_cobbled_door_thumbnail.png" />
+      </a>
+  
+      <a class="nav-link box" href="The_photos_in_the_attic.html">
+        <h2 class="nav-link-label rubik-font">  the photos in the attic </h2>
+        <img class="nav-link-image" src="photos_in_the_attic_thumbnail.png" />
+      </a>
+  
+    </div>
+  </nav>
+
+<button id="nav-toggle" type="button" onclick="toggleNav()">
+  <i class="open fa-light fa-bars-staggered"></i>
+  <i class="close fa-light fa-xmark-large"></i>
+</button>
+
+<script type="text/javascript">
+    const imageContainer = document.querySelector('.image-container');
+
+    function openNav() {
+        document.getElementById("myNav").style.width = "100%";
+        document.getElementById("hamburger").style.visibility = "hidden";
+    }
+
+    function closeNav() {
+        document.getElementById("myNav").style.width = "0%";
+        document.getElementById("hamburger").style.visibility = "visible";
+    }
+
+    // Scrolling functionality
+    imageContainer.addEventListener('mouseover', (event) => {
+        const isLeftHover = event.clientX < imageContainer.clientWidth / 2;
+
+        let scrollDirection = isLeftHover ? -1 : 1; 
+        let scrollInterval = null; 
+
+        const startScrolling = () => {
+            scrollInterval = setInterval(() => {
+                imageContainer.scrollLeft += scrollDirection * 6; 
+            }, 20);
+        };
+
+        // Start scrolling on mouseover
+        startScrolling();
+
+        imageContainer.addEventListener('mouseout', () => {
+            if (scrollInterval) { 
+                clearInterval(scrollInterval);
+                scrollInterval = null; 
+            }
+        });
+    });
+
+    const toggleNav = () => {
+        document.body.dataset.nav = document.body.dataset.nav === "true" ? "false" : "true";
+    }
+
+    x = document.getElementById("nav-toggle");
+    x.addEventListener("click", opacitor())
+
+    function opacitor(){
+    }
+
+</script>
+</body>
+</html>

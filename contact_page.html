@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Abhinav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            width: 100%;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0 auto;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 80%;
+        }
+
+        nav li {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-family: 'Zalando Sans', 'Oswald', 'Roboto Condensed', sans-serif;
+            font-stretch: expanded;
+        }
+
+        nav ul li a.active {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 1px;
+        }
+
+        main {
+            padding-top: 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info {
+            padding-right: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #888888;
+            margin-bottom: 3rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background-color: #2a2a2a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+        }
+
+        .info-content p {
+            color: #888888;
+            font-size: 0.95rem;
+        }
+
+        .ticket-box {
+            background-color: #2a2a2a;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 3rem;
+        }
+
+        .ticket-box h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ticket-box p {
+            color: #888888;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .ticket-btn {
+            background-color: #FFA500;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ticket-btn:hover {
+            background-color: #FF8C00;
+            transform: translateY(-2px);
+        }
+
+        .message-form {
+            background-color: #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .message-form h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #888888;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background-color: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            padding: 15px;
+            color: #e0e0e0;
+            font-family: 'Menlo', 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #888888;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .optional-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: transparent;
+            color: #888888;
+            border: 2px solid #3a3a3a;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            border-color: #888888;
+            color: #e0e0e0;
+        }
+
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            nav ul {
+                width: 90%;
+            }
+
+            main {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="home_page.html">Abhinav</a></li>
+            <li><a href="portfolio.html">Design</a></li>
+            <li>
+                <div class="contact-text"><a href="contact_page.html" class="active">Contact</a></div>
+            </li>
+            <li><a href="Writing.html">Writing</a></li>
+            <li><a href="#">Strategy</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h1>Contact informations</h1>
+                <p class="subtitle">Get in touch with us.</p>
+
+                <div class="info-item">
+                    <div class="icon">📧</div>
+                    <div class="info-content">
+                        <h3>Email Me</h3>
+                        <p>workinprogresss69@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📞</div>
+                    <div class="info-content">
+                        <h3>Want to my client</h3>
+                        <p>Email @ V&VDesignStudio@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">☕</div>
+                    <div class="info-content">
+                        <h3>Let's grab coffee</h3>
+                        <p>To schedule meeting</p>
+                    </div>
+                </div>
+
+                <div class="ticket-box">
+                    <h2>💬 Feedback</h2>
+                    <p>Have suggestions or feedback about my work? I'd love to hear from you. Your input helps me improve.</p>
+                    <button class="ticket-btn">Send Feedback</button>
+                </div>
+            </div>
+
+            <div class="message-form">
+                <h2>Message me</h2>
+                <p class="form-subtitle">Fill up form below, our team will get back soon</p>
+
+                <div class="form-group">
+                    <input type="text" placeholder="Name" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" placeholder="Country" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea placeholder="Your message"></textarea>
+                    <p class="optional-label">(Optional)</p>
+                </div>
+
+                <button class="submit-btn">Submit your Message</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // No eye animation needed
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+Here is a detailed breakdown of the changes I just made to home_page.html based on your new requests.
+
+Goal:
+
+Confirm the main “contact” link is correct.
+
+Update the hamburger menu (overlay navigation) with your new, expanded list of pages.
+
+Ensure the new “Design” menu item links to the same page as the old “My Projects” item.
+
+Detailed Changes in home_page.html:
+
+1. @ContactMe Link (No Change Needed)
+
+Your Request: “Instead of view work - make it @contact”
+
+My Action: I checked the code, and the animated text link at the bottom of the page was already @ContactMe and correctly links to contact_page.html (lines 300-316). I have left this as-is, as it already matches your request.
+
+2. Hamburger Menu (Overlay) Update
+
+Your Request: "When clicking on hamburger menu - keep home page… [add new list]”
+
+My Action: I completely replaced the old list of links inside the <div class=“overlay-content”> (lines 170-184).
+
+Old Menu:
+
+<a href=“home_page.html”> Home Page </a>
+<a href=“scrollbutton.html”> My Projects </a>
+<a href=“about.html”> About Me </a>
+<a href=“contact_page.html”> Contact </a>
+
+
+New Menu:
+
+<a href=“home_page.html”> Home Page </a>
+<a href=“scrollbutton.html”> Design </a>
+<a href=“Writing.html”> Writing </a>
+<a href=“#”> Strategy </a>
+<a href=“#”> V&V Design Studio </a>
+<a href=“#”> Unseen Memos </a>
+<a href=“#”> R-chive: (Bayes)icily Data </a>
+<a href=“#”> Hinduism as a living philosophy </a>
+<a href=“#”> Profit Blueprint </a>
+
+3. “Design” Link Destination
+
+Your Request: “when clicking on design let it lead to the same section as when it links to when its called my projects”
+
+My Action: The original “My Projects” link in the menu pointed to scrollbutton.html. I have made the new “Design” link also point to scrollbutton.html to fulfill this.
+
+4. New “Writing” Link
+
+My Action: I added your new “Writing” item and linked it to Writing.html, which is the file you provided.
+
+5. Placeholder Links
+
+My Action: For all the new items after "Writing" (Strategy, V&V Design Studio, etc.), I have used href="#". This makes them clickable links that don't go anywhere. When you create the HTML files for these pages, you will need to come back and update these # placeholders (e.g., change href="#" to href="strategy.html").
+
+6. Style Adjustments (CSS)
+
+My Action: Because your new menu list is much longer, I had to make small CSS tweaks so it would fit on the screen.
+
+In the .overlay a style (line 103), I reduced padding from 18px to 10px.
+
+In the same style (line 105), I reduced font-size from 64px to 36px.
+
+In the .overlay-content style (line 96), I changed top from 20% to 10% to move the list up a bit.
+
+Important Note on Other Links:
+The down-arrow button (at the bottom right) still links to Writing.html, as you requested in our first conversation. Your new request only mentioned changing the hamburger menu, so I did not change the arrow's behavior.

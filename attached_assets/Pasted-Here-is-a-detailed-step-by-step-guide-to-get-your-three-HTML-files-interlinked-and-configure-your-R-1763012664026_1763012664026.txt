@@ -1,0 +1,72 @@
+Here is a detailed, step-by-step guide to get your three HTML files interlinked and configure your Replit project to load home_page.html by default.
+
+Goal:
+
+Make the "arrow" button on home_page.html link to Writing.html. (I have already done this in the file above).
+
+Make the "close" button on your third file (the "prompt entry" page) link back to home_page.html.
+
+Configure Replit to load home_page.html as the starting page when you click "Run".
+
+Step 1: Link Your "Prompt Entry" Page to Home
+
+You need to edit your third file, the one you described as "where I am going to enter the prompt". Let's assume this file is named index.html.
+
+Open that file (index.html or whatever it is called).
+
+Find the element you use as your "close" button.
+
+Modify it to link to home_page.html.
+
+Here are two common ways to do this:
+
+A) If your button is an <a> (link) tag:
+Change the href attribute to point to home_page.html.
+
+Before: <a href="#">Close</a>
+
+After: <a href="home_page.html">Close</a>
+
+B) If your button is a <button> or other tag with JavaScript:
+Change the onclick attribute to change the page location.
+
+Before (example): <button onclick="someFunction()">Close</button>
+
+After (replace or add): <button onclick="window.location.href='home_page.html'">Close</button>
+
+Step 2: Set home_page.html as the Replit Entrypoint
+
+This tells Replit to open home_page.html instead of index.html when you (or anyone) runs your project.
+
+In the Replit file explorer on the left, click the three-dot menu (⋮) at the top.
+
+Select "Show hidden files".
+
+A new file named .replit will appear. Click on it to open it.
+
+Inside .replit, you need to set the entrypoint.
+
+If you see a line that says entrypoint = "index.html", change it.
+
+If you don't see an entrypoint line at all, add it as a new line.
+
+Make sure the line reads exactly:
+
+entrypoint = "home_page.html"
+
+
+(Optional) You may also see a run command. You can leave that as is or delete it. The entrypoint is the key for web projects.
+
+Step 3: Test Your Website Flow
+
+Now, click the main "Run" button at the top of your Replit.
+
+Test 1: Your website should load and display home_page.html (your "Designer, Writer & Strategist" page).
+
+Test 2: Click the animated down-arrow SVG in the bottom-right corner of home_page.html. It should transition and take you to Writing.html.
+
+Test 3: From the Writing.html page, you'll need a way back. (You haven't specified one yet, but you could add a link in its nav bar). For now, manually change the URL in the preview window from /Writing.html to /index.html (or whatever your prompt page is called) to load that page.
+
+Test 4: On your prompt-entry page, click the "close" button you modified in Step 1. It should take you back to home_page.html.
+
+You have now successfully interlinked your pages and set your project's starting point!

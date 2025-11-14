@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title> Hover Effect </title>
+	<style type="text/css">
+
+		body{
+			background-color: black;
+			height: 100vh;
+			margin: 0rem;
+			overflow: hidden;
+			display: grid;
+			place-items: center;
+			font-family: 'Lato';
+			opacity: 1;
+			transition: opacity 0.5s ease-in-out; 
+		}
+
+		.slide-up{
+		    display: block;
+		    animation-name: slideUp;
+		    animation-duration: 4s;
+		    animation-timing-function: ease-in;
+		}
+
+		 @keyframes slideUp {
+		    0%,
+		    50% {
+		      transform: translateY(100%);
+		      opacity: 0;
+		    }
+		     
+		    60%,
+		    100% {
+		      transform: translateY(0);
+		      opacity: 1;
+		    
+		    }
+		  }
+
+		/* Font import */
+		@font-face{
+			font-family: Neo Cybern;
+			src: NEO CYBERN.otf;
+		}
+
+		@font-face {
+            font-family: TheConstellation;
+            src: url('The Constellation.ttf');
+        }
+
+        ::selection {
+		  color: white;
+		  background-color: #FF6C22;
+		}
+
+		/* NavBar */
+
+		a{
+			text-decoration: none;
+			color: white;
+		}
+
+		.fancy > .letter {
+		    display: inline-block;
+		    margin: 0;
+		    transition: transform 0.8s ease; /* Add transition property */
+		}
+
+		svg {
+			position: absolute;
+			left: 50px;
+			top: 50px;
+            width: 5%;
+            transition: transform 0.2s ease; 
+            cursor: pointer; 
+        }
+
+		.overlay {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: rgba(0,0,0);
+            overflow-x: hidden;
+            transition: 0.5s;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .overlay-content {
+            position: relative;
+            top: 20%;
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Lato';
+        }
+
+        .overlay a {
+            padding: 18px;
+            text-decoration: none;
+            font-size: 64px;
+            color: whitesmoke;
+            display: block;
+            transition: 0.3s;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .overlay a:hover, .overlay a:focus {
+            color: #FC6736;
+        }
+
+        .overlay .closebtn {
+            position: absolute;
+            top: 20px;
+            right: 45px;
+            font-size: 60px;
+        }
+
+        @media screen and (max-height: 450px) {
+            .overlay a {font-size: 20px}
+            .overlay .closebtn {
+            font-size: 40px;
+            top: 15px;
+            right: 35px;
+            }
+        }
+
+		.openbtn {
+		    font-size: 20px;
+		    cursor: pointer;
+		    background-color: black;
+		    color: white;
+		    padding: 10px 15px;
+		    border: none;
+		    height: 50px;
+		    width: 100px;
+		    position: fixed; 
+		    top: 20px; 
+		    left: 20px;
+		    z-index: 999; 
+		}
+
+		.openbtn:hover {
+		    background-color: #444;
+		}
+
+		.closebtn{
+			position: absolute;
+			top: 100px;
+			left: 60px;
+			height: 100px;
+			width: 100px;
+			padding: 20px;
+		}
+
+		/* Main Content */
+
+		#text{
+			color: ghostwhite ;
+		}
+
+		/* Add a delay to each letter */
+		.fancy > .letter {
+		    transition-delay: 0s, 0.1s, 0.2s, 0.3s, 0.4s, 0.5s, 0.6s, 0.7s, 0.8s, 0.9s; /* Adjust delay timings as needed */
+		}
+
+		/* Add hover styles */
+		.fancy:hover > .letter {
+		    transform: translate(0%, 0%) rotate(0deg); /* Reset transform on hover */
+		    transition-delay: 0.2s, 0.3s, 0.4s, 0.5s, 0.6s, 0.7s, 0.8s, 0.9s, 1s, 1.1s; /* Add delay for hover state */
+		}
+
+		.word{
+			font-size: clamp(2rem, 5vw, 10rem);
+  			font-family: Neo Cybern, sans-serif;
+  			margin: 0rem;
+		}
+
+		.line{
+			display: flex;
+			justify-content: space-between;
+			margin: 0rem;
+		}
+
+		#text:has(.fancy:hover) .word:not(.fancy:hover){
+			opacity: 0.2;
+		}
+
+		.fancy > .letter {
+			display: inline-block;
+			margin: 0;
+		}
+
+		.fancy:hover{
+			color: #FC6736;
+			transition-duration: 2sec;
+		}
+
+		.fancy:hover > .l1{
+			transform: translate(-80%, 60%) rotate(8deg);
+
+		}
+
+		.fancy:hover > .l2{
+			transform: translate(-40%, 20%) rotate(4deg);
+		}
+
+		.fancy:hover	> .l3{
+			transform: translate(-10%, 60%) rotate(-6deg);
+		}
+
+		.fancy:hover > .l4{
+			transform: translate(0%, 8%) rotate(-8deg);
+		}
+
+		.fancy:hover > .l5{
+			transform: translate(0%, -20%) rotate(5deg);
+		}
+
+		.fancy:hover > .l6{
+			transform: translate(0%, 20%) rotate(-3deg);
+		}
+
+		.fancy:hover > .l7{
+			transform: translate(0%, -40%) rotate(-5deg);
+		}
+
+		.fancy:hover > .l8{
+			transform: translate(0%, 15%) rotate(10deg);
+		}
+
+		.fancy:hover > .l9{
+			transform: translate(0%, -50%) rotate(8deg);
+		}
+
+		.fancy:hover > .l10{
+			transform: translate(0%, 15%) rotate(-6deg);
+			animation-delay: 2sec;
+		}
+
+		#down-arrow{
+			position: absolute;
+			top: 85%;
+			left: 85%;
+            width: 8%;
+            transition: transform 0.2s ease; 
+            cursor: pointer;
+		}
+
+		#down-arrow:hover{
+			position: absolute;
+			top: 80%;
+			left: 80%;
+            width: 15%;
+            transition: transform 1.8s ease;
+            transition-duration: 1.8s; 
+            cursor: pointer;
+		}
+
+	</style>
+</head>
+<body>
+
+	<div id="myNav" class="overlay">
+		<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <div class="overlay-content">
+            <a href="home_page.html"> Home Page </a>
+            <a href="scrollbutton.html"> My Projects </a>
+            <a href="about.html"> About Me </a>
+            <a href="contact_page.html"> Contact </a>
+        </div>
+    </div>
+
+    <svg id="hamburger" class="Header__toggle-svg" viewbox="0 0 60 40" onclick="openNav()">
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" z-index=1>
+            <path id="top-line" d="M10,10 L50,10 Z"></path>
+            <path id="middle-line" d="M10,20 L50,20 Z"></path>
+            <path id="bottom-line" d="M10,30 L50,30 Z"></path>
+        </g>
+    </svg>
+
+    <div id="text">
+		<div class="line">
+			<p class="word"> Abhinav </p>
+			<p class="word"> R </p>
+		</div>
+
+		<div class="line">
+			<p class="word"> Designer </p>
+			<p class="word"> , </p>
+		</div>
+
+		<div class="line">
+			<p class="word"> Writer </p>
+			<p class="word"> & </p>
+		</div>
+
+		<div class="line">
+			<p class="word"> Strategist </p>
+			<p class="word"> . </p>
+		</div>
+
+		<a href="contact_page.html">
+			<div class="line">
+				<p class="word fancy" id="fancy"> 
+					<span class="letter l1">@</span>
+					<span class="letter l2">C</span>
+					<span class="letter l3">o</span>
+					<span class="letter l4">n</span>
+					<span class="letter l5">t</span>
+					<span class="letter l6">a</span>
+					<span class="letter l7">c</span>
+					<span class="letter l8">t</span>
+					<span class="letter l9">M</span>
+					<span class="letter l10">e</span>
+				</p>
+			</div>
+		</a>
+	</div>
+
+	<svg viewBox="0 0 24 24" id = "down-arrow" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="goProject()">
+		<g id="SVGRepo_bgCarrier" stroke-width="4"></g>
+		<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+		<g id="SVGRepo_iconCarrier"> 
+			<path d="M7 10L12 15L17 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> 
+		</g>
+	</svg>
+
+<script type="text/javascript">
+	
+    function openNav() {
+        document.getElementById("myNav").style.width = "100%";
+
+    }
+
+    function closeNav() {
+        document.getElementById("myNav").style.width = "0%";
+    }
+
+    
+    x = document.getElementById("down-arrow");
+    x.addEventListener('mouseover', changeToBlue);
+    x.addEventListener('mouseout', changeToBlack);
+    x.addEventListener('click', transition);
+
+    function changeToBlue(){
+    	document.body.style.backgroundColor = "#0C2D57";
+    	document.getElementById("fancy").style.backgroundColor = "#FC6736";
+    }
+
+    function changeToBlack(){
+    	document.body.style.backgroundColor = "black";
+    	document.getElementById("fancy").style.backgroundColor = "black";
+    }
+
+    function transition(){
+    	document.body.classList.add('slide-up'); 
+	    setTimeout(function() {
+	        window.location.href = 'myprojects.html'; 
+	    }, 0);
+    }
+
+    // down arrow
+
+    // document.body.addEventListener("keydown", keydown);
+    document.addEventListener('keydown', function(keydown) {
+        if (event.key === "ArrowDown") {
+            window.location.href = "myprojects.html";
+        }
+    });
+
+</script>
+
+</body>
+
+</html>
